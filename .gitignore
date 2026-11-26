@@ -1,0 +1,14 @@
+# Node runtime data
+**/data/database/
+**/data/caches/
+**/data/besu.networks
+**/data/besu.ports
+**/data/VERSION_METADATA.json
+**/hs_err_*
+*.log
+**/*.log
+node1/node1/
+node2/node1/
+node3/node1/
+node4/node1/
+node5/node5/

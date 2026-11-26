@@ -1,10 +1,12 @@
 #!/bin/bash
 
 # Script untuk memulai semua node Besu.
+export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
+export PATH=$JAVA_HOME/bin:$PATH
 
 # Hentikan semua instance Besu yang sedang berjalan
 echo "Menghentikan semua node Besu yang sedang berjalan..."
-pkill -f besu
+killall -9 besu 2>/dev/null || pkill -9 -x besu 2>/dev/null || true
 sleep 2
 
 # Mulai setiap node dari 0 hingga 5
@@ -18,6 +20,7 @@ do
     echo "Memulai $NODE_DIR..."
     cd "$NODE_DIR"
     nohup besu --config-file="$CONFIG_FILE" > "$LOG_FILE" 2>&1 &
+    disown
     cd ..
     echo "$NODE_DIR telah dimulai."
   else
